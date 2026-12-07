@@ -1,11 +1,14 @@
 package networkmanager
 
-import "webtyp.com/crud"
+import (
+	"webtyp.com/crud"
+	"webtyp.com/time"
+)
 
-// Update es la regla de negocio de actualizar network_setting: old es la fila guardada y el receptor trae solo los campos enviados (fields).
-// crud ya validó el esquema, los campos solo del servidor, los límites y el permiso antes de llamarte.
+// Update es la regla de negocio de editar network_setting: crud ya rechazó los campos solo del servidor (tenant_id,
+// updated_at), así que todo campo editable se acepta; la regla marca cuándo cambió.
+// crud ya validó el esquema, los límites y el permiso antes de llamarte.
 func (next *NetworkSetting) Update(a crud.CurrentUser, tx crud.Tx, old *NetworkSetting, fields []string, m *Module) (crud.RuleAnswer, error) {
-	return crud.RuleAnswer{}, nil
-
-
+	next.UpdatedAt = time.NowNano()
+	return crud.ApplyAndPublish(), nil
 }

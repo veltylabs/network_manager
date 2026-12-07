@@ -46,6 +46,7 @@ const TopicNetworkApplied = "network_manager.network.applied"
 
 const (
 	ErrNotConfigured model.Invalid  = "network settings not configured"
+	ErrConfigured    model.Conflict = "this installation already has its network configuration; edit it instead"
 	ErrNotFound      model.NotFound = "network setting not found"
 	ErrCannotRead    model.Invalid  = "network_manager: cannot read the request"
 )
@@ -75,8 +76,8 @@ var NetworkSettingModel = model.Definition{
 // NetworkApply: una aplicación exitosa (historial). Solo salida: tipos base.
 var NetworkApplyModel = model.Definition{
 	Name:  "network_apply",
-	Allow: model.Create | model.Read | model.Update,
-	Rules: model.Rules{Create: model.AddMyBusinessRule, Read: model.HaveNoBusinessRule, Update: model.AddMyBusinessRule},
+	Allow: model.Create | model.Read, // solo su llamada externa escribe el resultado
+	Rules: model.Rules{Create: model.AddMyBusinessRule, Read: model.HaveNoBusinessRule},
 	ExternalCalls: []model.ExternalCallDefinition{
 		{Name: "ApplyGateway", Mode: model.RetryInBackground, MaxAttempts: 3},
 	},
@@ -93,8 +94,8 @@ var NetworkApplyModel = model.Definition{
 
 var NetworkImportModel = model.Definition{
 	Name:  "network_import",
-	Allow: model.Create | model.Read | model.Update,
-	Rules: model.Rules{Create: model.AddMyBusinessRule, Read: model.HaveNoBusinessRule, Update: model.AddMyBusinessRule},
+	Allow: model.Create | model.Read, // solo su llamada externa escribe el resultado
+	Rules: model.Rules{Create: model.AddMyBusinessRule, Read: model.HaveNoBusinessRule},
 	ExternalCalls: []model.ExternalCallDefinition{
 		{Name: "RunImport", Mode: model.RetryInBackground, MaxAttempts: 3},
 	},

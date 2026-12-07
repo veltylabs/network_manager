@@ -2,8 +2,10 @@
   "languages": ["es", "zh", "hi", "ar", "pt", "fr", "de", "ru"],
   "keys": {
     "Active client connections, IP and MAC address leases.": ["Conexiones activas de clientes, concesiones de direcciones IP y MAC.", "", "", "", "", "", "", ""],
+    "Aplicar plan": ["", "", "", "", "", "", "", ""],
     "Audit trail of previously applied network changes.": ["Historial de auditoría de cambios de red aplicados anteriormente.", "", "", "", "", "", "", ""],
     "Change history": ["Historial de cambios", "", "", "", "", "", "", ""],
+    "Configuración de red": ["", "", "", "", "", "", "", ""],
     "Connected": ["Conectados", "", "", "", "", "", "", ""],
     "Local network only": ["Solo red local", "", "", "", "", "", "", ""],
     "Network": ["Red", "", "", "", "", "", "", ""],
@@ -42,6 +44,7 @@
     "skipped": ["omitido", "", "", "", "", "", "", ""],
     "source": ["origen", "", "", "", "", "", "", ""],
     "stale fingerprint": ["huella digital obsoleta", "", "", "", "", "", "", ""],
+    "this installation already has its network configuration; edit it instead": ["esta instalación ya tiene su configuración de red; edítala en su lugar", "此安装已有网络配置；请改为编辑它", "इस इंस्टॉलेशन में पहले से नेटवर्क कॉन्फ़िगरेशन है; इसके बजाय उसे संपादित करें", "هذا التثبيت لديه بالفعل إعداد الشبكة الخاص به؛ عدّله بدلاً من ذلك", "esta instalação já tem a sua configuração de rede; edite-a em vez disso", "cette installation a déjà sa configuration réseau ; modifiez-la plutôt", "diese Installation hat bereits ihre Netzwerkkonfiguration; bearbeite sie stattdessen", "у этой установки уже есть сетевая конфигурация; отредактируйте её"],
     "unregistered": ["sin registrar", "", "", "", "", "", "", ""]
   }
 }

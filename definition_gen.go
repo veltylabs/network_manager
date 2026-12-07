@@ -670,9 +670,6 @@ func (m *Module) MountOperations(reg crud.Registry) {
 		Create: func(a crud.CurrentUser, tx crud.Tx, rec model.Model) (crud.RuleAnswer, error) {
 			return rec.(*NetworkApply).Create(a, tx, m)
 		},
-		Update: func(a crud.CurrentUser, tx crud.Tx, old, next model.Model, fields []string) (crud.RuleAnswer, error) {
-			return next.(*NetworkApply).Update(a, tx, old.(*NetworkApply), fields, m)
-		},
 		ExternalCalls: NetworkApplyModel.ExternalCalls,
 		Calls: map[string]crud.ExternalCallFunc{
 			"ApplyGateway": func(a crud.CurrentUser, rec model.Model, key crud.IdempotencyKey) (crud.FieldsToSave, error) {
@@ -688,9 +685,6 @@ func (m *Module) MountOperations(reg crud.Registry) {
 		MFA: NetworkImportModel.MFA,
 		Create: func(a crud.CurrentUser, tx crud.Tx, rec model.Model) (crud.RuleAnswer, error) {
 			return rec.(*NetworkImport).Create(a, tx, m)
-		},
-		Update: func(a crud.CurrentUser, tx crud.Tx, old, next model.Model, fields []string) (crud.RuleAnswer, error) {
-			return next.(*NetworkImport).Update(a, tx, old.(*NetworkImport), fields, m)
 		},
 		ExternalCalls: NetworkImportModel.ExternalCalls,
 		Calls: map[string]crud.ExternalCallFunc{
