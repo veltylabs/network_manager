@@ -8,7 +8,7 @@ require (
 	webtyp.com/events v0.1.17
 	webtyp.com/fmt v1.0.5
 	webtyp.com/input v0.2.10
-	webtyp.com/model v0.2.31
+	webtyp.com/model v0.2.32
 	webtyp.com/network v0.1.2
 	webtyp.com/orm v0.12.49
 	webtyp.com/router v0.5.20
