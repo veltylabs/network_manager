@@ -7,10 +7,10 @@ require (
 	webtyp.com/ddl v0.0.68
 	webtyp.com/events v0.1.23
 	webtyp.com/fmt v1.0.5
-	webtyp.com/icons v0.0.61
+	webtyp.com/icons v0.0.62
 	webtyp.com/input v0.2.20
 	webtyp.com/lang v0.1.25
-	webtyp.com/layout v0.3.197
+	webtyp.com/layout v0.3.198
 	webtyp.com/model v0.2.37
 	webtyp.com/network v0.1.2
 	webtyp.com/orm v0.12.78
@@ -54,7 +54,7 @@ require (
 	webtyp.com/print v0.0.6 // indirect
 	webtyp.com/rpc v0.2.63 // indirect
 	webtyp.com/securityevent v0.0.12 // indirect
-	webtyp.com/svg v0.3.46 // indirect
+	webtyp.com/svg v0.3.56 // indirect
 	webtyp.com/widget v0.6.61 // indirect
 	webtyp.com/widgetstyle v0.0.11 // indirect
 )
