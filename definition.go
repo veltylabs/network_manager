@@ -7,16 +7,6 @@ import (
 	"github.com/veltylabs/network_manager/kinds"
 )
 
-// ModelName es la identidad de este módulo: cada operación se cualifica como
-// "network_manager.<name>" en la red.
-// Ejemplo: moduleName := networkmanager.ModelName
-var ResourceNetwork = model.FeatureResource("network")
-
-const (
-
-
-)
-
 // Categorías de PlanItem — el ÚNICO lugar donde existen estos literales.
 const (
 	PlanItemChange   = "change"
@@ -40,10 +30,6 @@ const (
 
 const TopicNetworkApplied = "network_manager.network.applied"
 
-
-
-
-
 const (
 	ErrNotConfigured model.Invalid  = "network settings not configured"
 	ErrConfigured    model.Conflict = "this installation already has its network configuration; edit it instead"
@@ -52,9 +38,6 @@ const (
 )
 
 // ValidationError marca un error del cliente (400) desde un método de servicio.
-
-
-
 
 // Los nombres de objetos de RouterOS llevan espacios, '-', '_' y '.' ("dhcp LAN", "default-dhcp").
 // Una lista blanca explícita de campos reemplaza el mínimo predeterminado del tipo Text.
@@ -65,10 +48,10 @@ var NetworkSettingModel = model.Definition{
 	Fields: model.Fields{
 		{Name: "id", Type: model.Text(), DB: &model.FieldDB{PK: true}, OmitEmpty: true},
 		{Name: "tenant_id", Type: model.Text(), NotNull: true, ServerOnly: true},
-		{Name: "dhcp_server", Type: input.Text(), NotNull: true, Item: model.ItemLabel, Permitted: model.Permitted{Letters: true, Numbers: true, Spaces: true, Extra: []rune{'-', '_', '.'}, Minimum: 1, Maximum: 64}},
-		{Name: "dynamic_pool", Type: input.Text(), OmitEmpty: true, Permitted: model.Permitted{Letters: true, Numbers: true, Spaces: true, Extra: []rune{'-', '_', '.'}, Maximum: 64}},
-		{Name: "filter_dns", Type: input.IP(), NotNull: true, Item: model.ItemDescription},
-		{Name: "unregistered", Type: kinds.UnregisteredPolicy(), NotNull: true, Item: model.ItemDescription},
+		{Name: "dhcp_server", Type: input.Text(), Label: "DHCP server", Help: "The router's DHCP server that hands out the addresses.", NotNull: true, Item: model.ItemLabel, Permitted: model.Permitted{Letters: true, Numbers: true, Spaces: true, Extra: []rune{'-', '_', '.'}, Minimum: 1, Maximum: 64}},
+		{Name: "dynamic_pool", Type: input.Text(), Label: "Address pool", Help: "Addresses lent to devices that are not registered; leave empty for none.", OmitEmpty: true, Permitted: model.Permitted{Letters: true, Numbers: true, Spaces: true, Extra: []rune{'-', '_', '.'}, Maximum: 64}},
+		{Name: "filter_dns", Type: input.IP(), Label: "Filtering DNS", Help: "The DNS server that blocks unsafe sites for this network.", NotNull: true, Item: model.ItemDescription},
+		{Name: "unregistered", Type: kinds.UnregisteredPolicy(), Label: "Unregistered devices", NotNull: true, Item: model.ItemDescription},
 		{Name: "updated_at", Type: model.NanoTime(), OmitEmpty: true, ServerOnly: true},
 	},
 }

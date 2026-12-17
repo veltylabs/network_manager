@@ -4,7 +4,6 @@ package networkmanager
 
 import (
 	"webtyp.com/model"
-	"webtyp.com/orm"
 	"webtyp.com/crud"
 	"webtyp.com/fmt"
 	"webtyp.com/time"
@@ -84,23 +83,6 @@ var NetworkSetting_ = struct {
 	FilterDns: "filter_dns",
 	Unregistered: "unregistered",
 	UpdatedAt: "updated_at",
-}
-
-func ReadOneNetworkSetting(qb *orm.QB, model *NetworkSetting) (*NetworkSetting, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllNetworkSetting(qb *orm.QB) (NetworkSettingList, error) {
-	var results NetworkSettingList
-	err := qb.ReadAll(
-		func() model.Model { return &NetworkSetting{} },
-		func(m model.Model) { results = append(results, m.(*NetworkSetting)) },
-	)
-	return results, err
 }
 
 type NetworkApply struct {
@@ -184,23 +166,6 @@ var NetworkApply_ = struct {
 	AppliedAt: "applied_at",
 }
 
-func ReadOneNetworkApply(qb *orm.QB, model *NetworkApply) (*NetworkApply, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllNetworkApply(qb *orm.QB) (NetworkApplyList, error) {
-	var results NetworkApplyList
-	err := qb.ReadAll(
-		func() model.Model { return &NetworkApply{} },
-		func(m model.Model) { results = append(results, m.(*NetworkApply)) },
-	)
-	return results, err
-}
-
 type NetworkImport struct {
 	Id string
 	TenantId string
@@ -276,23 +241,6 @@ var NetworkImport_ = struct {
 	Skipped: "skipped",
 	ActorId: "actor_id",
 	CreatedAt: "created_at",
-}
-
-func ReadOneNetworkImport(qb *orm.QB, model *NetworkImport) (*NetworkImport, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllNetworkImport(qb *orm.QB) (NetworkImportList, error) {
-	var results NetworkImportList
-	err := qb.ReadAll(
-		func() model.Model { return &NetworkImport{} },
-		func(m model.Model) { results = append(results, m.(*NetworkImport)) },
-	)
-	return results, err
 }
 
 type PlanItem struct {
@@ -390,23 +338,6 @@ var PlanItem_ = struct {
 	Fingerprint: "fingerprint",
 }
 
-func ReadOnePlanItem(qb *orm.QB, model *PlanItem) (*PlanItem, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllPlanItem(qb *orm.QB) (PlanItemList, error) {
-	var results PlanItemList
-	err := qb.ReadAll(
-		func() model.Model { return &PlanItem{} },
-		func(m model.Model) { results = append(results, m.(*PlanItem)) },
-	)
-	return results, err
-}
-
 type ConnectionRow struct {
 	Mac string
 	Ip string
@@ -477,23 +408,6 @@ var ConnectionRow_ = struct {
 	Name: "name",
 }
 
-func ReadOneConnectionRow(qb *orm.QB, model *ConnectionRow) (*ConnectionRow, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllConnectionRow(qb *orm.QB) (ConnectionRowList, error) {
-	var results ConnectionRowList
-	err := qb.ReadAll(
-		func() model.Model { return &ConnectionRow{} },
-		func(m model.Model) { results = append(results, m.(*ConnectionRow)) },
-	)
-	return results, err
-}
-
 type DiscoveredRow struct {
 	Mac string
 	Ip string
@@ -548,23 +462,6 @@ var DiscoveredRow_ = struct {
 	Ip: "ip",
 	Name: "name",
 	Internet: "internet",
-}
-
-func ReadOneDiscoveredRow(qb *orm.QB, model *DiscoveredRow) (*DiscoveredRow, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllDiscoveredRow(qb *orm.QB) (DiscoveredRowList, error) {
-	var results DiscoveredRowList
-	err := qb.ReadAll(
-		func() model.Model { return &DiscoveredRow{} },
-		func(m model.Model) { results = append(results, m.(*DiscoveredRow)) },
-	)
-	return results, err
 }
 
 type ImportReport struct {

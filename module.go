@@ -71,7 +71,7 @@ func (m *Module) GetSetting(tenantID string) (NetworkSetting, error) {
 		return NetworkSetting{}, ErrNotFound
 	}
 	var s NetworkSetting
-	_, err := ReadOneNetworkSetting(m.db.Query(&s).Where(NetworkSetting_.TenantId).Eq(tenantID), &s)
+	err := m.db.Query(&s).Where(NetworkSetting_.TenantId).Eq(tenantID).ReadOne()
 	if err != nil {
 		return NetworkSetting{}, err
 	}
@@ -167,7 +167,8 @@ func (m *Module) ListApplies(tenantID string) ([]NetworkApply, error) {
 	if tenantID != m.tenantID {
 		return nil, nil
 	}
-	rows, err := ReadAllNetworkApply(m.db.Query(&NetworkApply{}).Where(NetworkApply_.TenantId).Eq(tenantID).OrderBy(NetworkApply_.AppliedAt).Desc())
+	var rows NetworkApplyList
+	err := m.db.Query(&NetworkApply{}).Where(NetworkApply_.TenantId).Eq(tenantID).OrderBy(NetworkApply_.AppliedAt).Desc().ReadList(&rows)
 	if err != nil {
 		return nil, err
 	}

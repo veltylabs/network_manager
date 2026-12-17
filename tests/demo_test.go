@@ -3,13 +3,13 @@
 package tests
 
 import (
-	"github.com/veltylabs/network_manager/seed"
 	"testing"
+
+	"github.com/veltylabs/network_manager/seed"
+	"webtyp.com/layout/app/demotest"
 )
 
-func TestDemo_Valid(t *testing.T) {
-	d := seed.Demo()
-	if d.Label == "" {
-		t.Errorf("demo label is empty")
-	}
+// Cada caso de la demo abre y muestra sus pantallas en el navegador.
+func TestDemo_EveryCaseOpens(t *testing.T) {
+	demotest.EveryCase(t, seed.Demo)
 }
