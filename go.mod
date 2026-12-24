@@ -10,7 +10,7 @@ require (
 	webtyp.com/icons v0.0.68
 	webtyp.com/input v0.2.24
 	webtyp.com/lang v0.1.30
-	webtyp.com/layout v0.3.214
+	webtyp.com/layout v0.3.215
 	webtyp.com/model v0.2.39
 	webtyp.com/network v0.1.2
 	webtyp.com/orm v0.12.87
@@ -30,10 +30,10 @@ require (
 	webtyp.com/context v0.0.23 // indirect
 	webtyp.com/country v0.0.10 // indirect
 	webtyp.com/crypto v0.0.34 // indirect
-	webtyp.com/definitioncheck v0.0.20 // indirect
+	webtyp.com/definitioncheck v0.0.21 // indirect
 	webtyp.com/document v0.0.7 // indirect
 	webtyp.com/dom v0.13.48 // indirect
-	webtyp.com/erd v0.0.97 // indirect
+	webtyp.com/erd v0.0.98 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/fetch v0.1.36 // indirect
 	webtyp.com/filepath v0.1.3 // indirect
