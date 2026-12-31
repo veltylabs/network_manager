@@ -10,7 +10,7 @@ require (
 	webtyp.com/icons v0.0.74
 	webtyp.com/input v0.2.27
 	webtyp.com/lang v0.1.31
-	webtyp.com/layout v0.4.10
+	webtyp.com/layout v0.4.11
 	webtyp.com/model v0.3.2
 	webtyp.com/network v0.1.2
 	webtyp.com/orm v0.13.3
