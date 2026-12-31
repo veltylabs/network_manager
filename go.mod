@@ -12,7 +12,7 @@ require (
 	webtyp.com/lang v0.1.32
 	webtyp.com/layout v0.4.14
 	webtyp.com/model v0.3.3
-	webtyp.com/network v0.1.2
+	webtyp.com/network v0.1.3
 	webtyp.com/orm v0.13.4
 	webtyp.com/router v0.5.35
 	webtyp.com/storage v0.3.2
